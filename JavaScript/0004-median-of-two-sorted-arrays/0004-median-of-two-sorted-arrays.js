@@ -1,30 +1,36 @@
-/**
- * @param {number[]} nums1
- * @param {number[]} nums2
- * @return {number}
- */
 var findMedianSortedArrays = function(nums1, nums2) {
-    let m=nums1.length,n=nums2.length;
-    let left=0,low=0;
-    let res=[]
-    while(left < m && low<n){
-        if(nums1[left] < nums2[low]){
-        res.push(nums1[left++])
-        }else{
-            res.push(nums2[low++])
-        }
+    if (nums1.length > nums2.length) {
+        return findMedianSortedArrays(nums2, nums1);
     }
-    while(left < m){
-         res.push(nums1[left++])
-    }
-        while(low<n){
-        res.push(nums2[low++])
-    }
-    let z=res.length;
 
-    if(z%2===0){
-        return (res[z/2]+res[z/2-1])/2
-    }else{
-        return res[Math.floor(z/2)];
+    let m = nums1.length;
+    let n = nums2.length;
+
+    let low = 0;
+    let high = m;
+
+    while (low <= high) {
+        let i = Math.floor((low + high) / 2);
+        let j = Math.floor((m + n + 1) / 2) - i;
+
+        let a = i === 0 ? -Infinity : nums1[i - 1];
+        let b = i === m ? Infinity : nums1[i];
+
+        let c = j === 0 ? -Infinity : nums2[j - 1];
+        let d = j === n ? Infinity : nums2[j];
+
+        if (a <= d && c <= b) {
+            if ((m + n) % 2 === 1) {
+                return Math.max(a, c);
+            }
+
+            return (Math.max(a, c) + Math.min(b, d)) / 2;
+        }
+
+        if (a > d) {
+            high = i - 1;
+        } else {
+            low = i + 1;
+        }
     }
 };
